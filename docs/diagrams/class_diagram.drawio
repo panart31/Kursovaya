@@ -1,0 +1,82 @@
+<mxfile host="app.diagrams.net" modified="2026-10-31T18:40:00.000Z" agent="draw.io" version="24.7.5">
+  <diagram id="class-diagram" name="Диаграмма классов">
+    <mxGraphModel dx="1100" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="660" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="tape" value="&lt;b&gt;Tape&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;- _cells: dict[int, int]&lt;br&gt;+ head: int&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ get(position)&lt;br&gt;+ set(value)&lt;br&gt;+ move(direction)&lt;br&gt;+ to_string()&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=center;spacing=4;fillColor=#ffffff;strokeColor=#334155;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="30" width="280" height="172" as="geometry" />
+        </mxCell>
+        <mxCell id="machine" value="&lt;b&gt;PostMachine&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ program: Program&lt;br&gt;+ tape: Tape&lt;br&gt;+ pc: int&lt;br&gt;+ steps: int&lt;br&gt;+ halted: bool&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ reset(tape)&lt;br&gt;+ step()&lt;br&gt;+ run(limit)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=center;spacing=4;fillColor=#ffffff;strokeColor=#334155;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="370" y="30" width="280" height="212" as="geometry" />
+        </mxCell>
+        <mxCell id="program" value="&lt;b&gt;Program&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;- _commands: dict[int, Command]&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ get(label)&lt;br&gt;+ line_of(label)&lt;br&gt;+ unreachable()&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=center;spacing=4;fillColor=#ffffff;strokeColor=#334155;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="700" y="30" width="260" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="trace" value="&lt;b&gt;TraceEntry&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ step: int&lt;br&gt;+ label: int&lt;br&gt;+ action: str&lt;br&gt;+ head: int&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=center;spacing=4;fillColor=#ffffff;strokeColor=#334155;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="300" width="280" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="command" value="&lt;i&gt;&lt;b&gt;Command&lt;/b&gt;&lt;/i&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ label: int&lt;br&gt;+ line: int&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ targets()&lt;br&gt;+ describe()&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=center;spacing=4;fillColor=#ffffff;strokeColor=#334155;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="370" y="300" width="280" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="write" value="&lt;b&gt;WriteCommand&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ value: int&lt;br&gt;+ target: int&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=center;spacing=4;fillColor=#ffffff;strokeColor=#334155;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="520" width="210" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="move" value="&lt;b&gt;MoveCommand&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ direction: int&lt;br&gt;+ target: int&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=center;spacing=4;fillColor=#ffffff;strokeColor=#334155;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="282" y="520" width="210" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="branch" value="&lt;b&gt;BranchCommand&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ if_one: int&lt;br&gt;+ if_zero: int&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=center;spacing=4;fillColor=#ffffff;strokeColor=#334155;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="504" y="520" width="210" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="stop" value="&lt;b&gt;StopCommand&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=middle;align=center;spacing=4;fillColor=#ffffff;strokeColor=#334155;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="726" y="520" width="210" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="junction" value="" style="ellipse;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="509" y="479" width="2" height="2" as="geometry" />
+        </mxCell>
+
+        <mxCell id="r1" value="tape" style="endArrow=block;endFill=1;html=1;strokeColor=#334155;fontSize=10;fontColor=#475569;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="machine" target="tape">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="345" y="120" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r2" value="program" style="endArrow=block;endFill=1;html=1;strokeColor=#334155;fontSize=10;fontColor=#475569;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="machine" target="program">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="675" y="120" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r3" value="1..*" style="startArrow=diamondThin;startFill=1;endArrow=none;html=1;strokeColor=#334155;fontSize=10;fontColor=#475569;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="program" target="command">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="830" y="265" /><mxPoint x="510" y="265" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r4" value="создаёт" style="endArrow=block;endFill=1;html=1;strokeColor=#334155;fontSize=10;fontColor=#475569;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="machine" target="trace">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="400" y="272" /><mxPoint x="180" y="272" /></Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="i1" style="endArrow=none;html=1;strokeColor=#334155;" edge="1" parent="1" source="write" target="junction">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="165" y="480" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="i2" style="endArrow=none;html=1;strokeColor=#334155;" edge="1" parent="1" source="move" target="junction">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="387" y="480" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="i3" style="endArrow=none;html=1;strokeColor=#334155;" edge="1" parent="1" source="branch" target="junction">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="609" y="480" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="i4" style="endArrow=none;html=1;strokeColor=#334155;" edge="1" parent="1" source="stop" target="junction">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="831" y="480" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="i5" style="endArrow=block;endFill=0;html=1;strokeColor=#334155;" edge="1" parent="1" source="junction" target="command">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="note" value="Классы интерфейса PostMachineApp и TapeView используют PostMachine и Tape" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="40" y="615" width="600" height="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
