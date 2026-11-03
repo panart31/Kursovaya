@@ -154,6 +154,9 @@ class PostMachineApp(tk.Tk):
         if not self.borderless:
             self.iconify()
             return
+        # системная рамка на время свёртывания добавляет окну поля,
+        # поэтому размер запоминаем и возвращаем обратно
+        self._geometry_before_minimize = self.geometry()
         self.overrideredirect(False)
         self.iconify()
         self.bind("<Map>", self._after_restore)
@@ -161,6 +164,8 @@ class PostMachineApp(tk.Tk):
     def _after_restore(self, _event=None) -> None:
         self.unbind("<Map>")
         self.overrideredirect(True)
+        if not self.is_maximized and getattr(self, "_geometry_before_minimize", ""):
+            self.geometry(self._geometry_before_minimize)
         self.after(30, self._enable_taskbar)
 
     def close(self) -> None:
