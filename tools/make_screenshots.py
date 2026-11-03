@@ -22,10 +22,12 @@ OUT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 
 def grab(app: PostMachineApp, filename: str) -> None:
     """Ждёт перерисовку окна и сохраняет клиентскую область."""
-    app.update_idletasks()
-    app.update()
-    time.sleep(0.5)
-    app.update()
+    # даём анимациям доиграть перед снимком
+    end = time.time() + 0.7
+    while time.time() < end:
+        app.update_idletasks()
+        app.update()
+        time.sleep(0.01)
 
     x = app.winfo_rootx()
     y = app.winfo_rooty()
@@ -62,7 +64,9 @@ def run_to_end(app: PostMachineApp) -> None:
 def main() -> None:
     os.makedirs(OUT_DIR, exist_ok=True)
     app = PostMachineApp()
-    app.geometry("1240x820+40+30")
+    # окно ставим в левый верхний угол, чтобы его не перекрыл
+    # водяной знак «Активация Windows» в правом нижнем углу экрана
+    app.geometry("1440x910+30+30")
     app.attributes("-topmost", True)
     app.lift()
 
