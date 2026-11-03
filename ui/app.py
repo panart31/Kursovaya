@@ -107,9 +107,10 @@ class PostMachineApp(tk.Tk):
         if area:
             left, top, area_w, area_h = area
             width = min(width, area_w - 80)
-            height = min(height, area_h - 80)
+            height = min(height, area_h - 90)
             x = left + (area_w - width) // 2
-            y = top + (area_h - height) // 2
+            # прижимаем к верху: внизу справа у Windows висит водяной знак активации
+            y = top + 16
             self.geometry(f"{width}x{height}+{x}+{y}")
         else:
             self.geometry(f"{width}x{height}")
