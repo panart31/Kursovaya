@@ -14,8 +14,8 @@ from PIL import ImageGrab
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from postmachine.examples import get_example  # noqa: E402
-from ui.app import PostMachineApp  # noqa: E402
+from postmachine.examples import get_example
+from ui.app import PostMachineApp
 
 OUT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "docs", "screenshots")
 
