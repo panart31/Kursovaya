@@ -112,3 +112,110 @@ td.actions form { margin: 0; }
 code { font-family: Consolas, "Courier New", monospace; font-size: 13px; }
 
 footer { text-align: center; padding-bottom: 24px; }
+
+/* Оформление страницы: тёмный сланец с янтарным акцентом */
+body { background: #eef1f4; }
+
+header {
+  background: #22303c;
+  border-bottom: 4px solid #e6a03c;
+  padding-bottom: 18px;
+}
+
+header h1 { letter-spacing: 0.4px; }
+header .muted { color: #b9c6d1; }
+
+.card {
+  border-radius: 2px;
+  border: 1px solid #d7dde3;
+  box-shadow: 0 1px 2px rgba(34, 48, 60, 0.06);
+}
+
+.card h2 {
+  font-size: 13px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #45596b;
+  border-bottom: 1px solid #e4e9ee;
+  padding-bottom: 8px;
+}
+
+button {
+  background: #e6a03c;
+  color: #22303c;
+  font-weight: 600;
+  border-radius: 2px;
+}
+
+button:hover { background: #f0b257; }
+
+.examples a, a.button {
+  border-radius: 2px;
+  background: #ffffff;
+  border: 1px solid #cfd8e0;
+  color: #22303c;
+}
+
+.examples a:hover, a.button:hover { background: #fdf3e3; border-color: #e6a03c; }
+
+th {
+  background: #e4e9ee;
+  font-size: 11px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #4a5b6a;
+}
+
+.tape-box { margin: 4px 0 16px; }
+
+.tape-viewport {
+  overflow: hidden;
+  padding: 14px 0;
+  background: #22303c;
+  border-radius: 2px;
+}
+
+.tape-track {
+  display: flex;
+  gap: 0;
+  transition: transform 0.18s ease-out;
+  will-change: transform;
+}
+
+.cell {
+  flex: 0 0 auto;
+  width: 44px;
+  min-width: 0;
+  padding: 7px 0;
+  border: 1px solid #3a4b5a;
+  border-radius: 0;
+  background: #2b3b48;
+  color: #e9eef2;
+}
+
+.cell .sym { font-size: 15px; }
+.cell .pos { display: none; }
+
+.cell.head {
+  background: #e6a03c;
+  border-color: #e6a03c;
+  box-shadow: none;
+  color: #22303c;
+}
+
+.cell.head .sym { color: #22303c; font-weight: 700; }
+
+.tape-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 10px;
+}
+
+button.plain {
+  background: none;
+  color: #22303c;
+  border: 1px solid #cfd8e0;
+}
+
+button.plain:hover { background: #ffffff; }

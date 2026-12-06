@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 from fastapi import FastAPI, Form, Request
@@ -24,6 +25,44 @@ DEFAULT_PROGRAM = """1. ? -> 2, 3
 2. R -> 1
 3. 1 -> 4
 4. !"""
+
+
+def split_display(text):
+    """Разбираю строку журнала: символы клеток и номер клетки под кареткой."""
+    cells = []
+    head = 0
+    for symbol in text:
+        if symbol == "[":
+            head = len(cells)
+        elif symbol not in "[]":
+            cells.append(symbol)
+    return cells, head
+
+
+def make_frames(trace, limit=200):
+    """Собираю кадры ленты из журнала шагов: символы клеток и позиция головки."""
+    frames = []
+    for entry in trace:
+        cells, head = split_display(entry.tape)
+        frames.append({"cells": cells, "left": entry.head - head, "head": head})
+    if not frames:
+        return [{"cells": ["0"], "head": 0}]
+    step = max(1, len(frames) // limit)
+    sampled = frames[::step]
+    if sampled[-1] is not frames[-1]:
+        sampled.append(frames[-1])
+    left = min(f["left"] for f in sampled) - 3
+    right = max(f["left"] + len(f["cells"]) for f in sampled) + 5
+    width = right - left
+    result = []
+    for frame in sampled:
+        cells = ["0"] * width
+        for index, symbol in enumerate(frame["cells"]):
+            position = frame["left"] + index - left
+            if 0 <= position < width:
+                cells[position] = symbol
+        result.append({"cells": cells, "head": frame["left"] + frame["head"] - left})
+    return result
 
 
 def create_app(storage: Storage | None = None) -> FastAPI:
@@ -81,7 +120,9 @@ def create_app(storage: Storage | None = None) -> FastAPI:
             trace = machine.run()
         except PostMachineError as error:
             return render(request, program, tape, limit, title, error=str(error))
+        frames = make_frames(trace)
         result = {
+            "frames": json.dumps(frames, ensure_ascii=False),
             "status": machine.status,
             "steps": machine.steps,
             "reason": machine.reason or machine.error or machine.status,

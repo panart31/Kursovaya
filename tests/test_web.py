@@ -102,3 +102,16 @@ def test_load_run(client):
     })
     page = client.get("/?run_id=1")
     assert "Загружаемый" in page.text
+
+
+def test_tape_frames(client):
+    """Страница отдаёт кадры ленты для анимации."""
+    response = client.post("/run", data={
+        "title": "Лента",
+        "program": PROGRAM,
+        "tape": "111",
+        "limit": "1000",
+    })
+    assert 'id="tapeFrames"' in response.text
+    assert 'id="tapePlay"' in response.text
+    assert "tape-viewport" in response.text

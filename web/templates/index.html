@@ -55,6 +55,24 @@
   {% if result %}
   <section class="card">
     <h2>Результат</h2>
+    <div class="tape-box">
+      <div class="tape-viewport">
+        <div class="tape-track" id="tapeTrack">
+          {% for symbol in result.trace[-1].tape %}
+          {% if symbol not in "[]" %}
+          <div class="cell"><span class="sym">{{ symbol }}</span></div>
+          {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+      <div class="tape-controls">
+        <button type="button" id="tapePlay">Проиграть</button>
+        <button type="button" id="tapeReset" class="plain">В конец</button>
+        <span class="muted" id="tapeStep">шагов: {{ result.steps }}</span>
+      </div>
+    </div>
+    <script type="application/json" id="tapeFrames">{{ result.frames | safe }}</script>
+
     <ul class="stats">
       <li>Статус: <b>{{ result.status }}</b></li>
       <li>Шагов: <b>{{ result.steps }}</b></li>
@@ -131,5 +149,81 @@
 </main>
 
 <footer class="muted">Курсовая работа по дисциплине «Теория алгоритмов»</footer>
+
+<script>
+(function () {
+  var box = document.getElementById('tapeFrames');
+  var track = document.getElementById('tapeTrack');
+  if (!box || !track) { return; }
+  var frames = JSON.parse(box.textContent);
+  var viewport = track.parentNode;
+  var label = document.getElementById('tapeStep');
+  var playButton = document.getElementById('tapePlay');
+  var resetButton = document.getElementById('tapeReset');
+  var cells = [];
+  var timer = null;
+  var index = 0;
+
+  function build(count) {
+    track.innerHTML = '';
+    cells = [];
+    for (var i = 0; i < count; i += 1) {
+      var cell = document.createElement('div');
+      cell.className = 'cell';
+      var sym = document.createElement('span');
+      sym.className = 'sym';
+      sym.textContent = '0';
+      cell.appendChild(sym);
+      track.appendChild(cell);
+      cells.push(cell);
+    }
+  }
+
+  function draw(i) {
+    var frame = frames[i];
+    if (cells.length !== frame.cells.length) { build(frame.cells.length); }
+    for (var k = 0; k < cells.length; k += 1) {
+      cells[k].firstChild.textContent = frame.cells[k];
+      cells[k].className = 'cell' + (k === frame.head ? ' head' : '');
+    }
+    var shift = viewport.clientWidth / 2 - (frame.head * 44 + 22);
+    track.style.transform = 'translateX(' + shift + 'px)';
+    if (label) { label.textContent = 'кадр ' + (i + 1) + ' из ' + frames.length; }
+  }
+
+  function stop() {
+    if (timer) { clearInterval(timer); timer = null; }
+    if (playButton) { playButton.textContent = 'Проиграть'; }
+  }
+
+  function play() {
+    stop();
+    index = 0;
+    draw(0);
+    if (playButton) { playButton.textContent = 'Пауза'; }
+    timer = setInterval(function () {
+      index += 1;
+      if (index >= frames.length) { stop(); return; }
+      draw(index);
+    }, 220);
+  }
+
+  if (playButton) {
+    playButton.addEventListener('click', function () {
+      if (timer) { stop(); } else { play(); }
+    });
+  }
+  if (resetButton) {
+    resetButton.addEventListener('click', function () {
+      stop();
+      draw(frames.length - 1);
+    });
+  }
+
+  window.addEventListener('resize', function () { draw(index); });
+  draw(frames.length - 1);
+  play();
+})();
+</script>
 </body>
 </html>
