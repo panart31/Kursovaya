@@ -219,3 +219,42 @@ button.plain {
 }
 
 button.plain:hover { background: #ffffff; }
+
+/* Две колонки: слева примеры, справа работа */
+main {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  max-width: 1180px;
+}
+
+main > .flash { grid-column: 1 / -1; }
+
+.side-card {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  position: sticky;
+  top: 16px;
+}
+
+.form-card { grid-column: 2; grid-row: 1; }
+.result-card { grid-column: 2; grid-row: 2; }
+.history-card { grid-column: 1 / -1; grid-row: 3; }
+
+.side-card .examples { flex-direction: column; gap: 8px; }
+.side-card .examples a { text-align: center; padding: 9px 12px; }
+.side-card h2 { margin-bottom: 10px; }
+
+.form-card label { margin-bottom: 10px; }
+
+.form-card textarea { min-height: 150px; }
+
+@media (max-width: 860px) {
+  main { grid-template-columns: 1fr; }
+  .side-card, .form-card, .result-card, .history-card {
+    grid-column: 1;
+    grid-row: auto;
+    position: static;
+  }
+}

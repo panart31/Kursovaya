@@ -15,7 +15,7 @@
 <main>
   {% if message %}<div class="flash">{{ message }}</div>{% endif %}
 
-  <section class="card">
+  <section class="card side-card">
     <h2>Готовые примеры</h2>
     <div class="examples">
       {% for item in examples %}
@@ -24,7 +24,7 @@
     </div>
   </section>
 
-  <section class="card">
+  <section class="card form-card">
     <h2>Программа и лента</h2>
     <form method="post" action="/run">
       <label>Название запуска
@@ -46,14 +46,14 @@
   </section>
 
   {% if error %}
-  <section class="card error">
+  <section class="card error result-card">
     <h2>Ошибка в программе</h2>
     <p>{{ error }}</p>
   </section>
   {% endif %}
 
   {% if result %}
-  <section class="card">
+  <section class="card result-card">
     <h2>Результат</h2>
     <div class="tape-box">
       <div class="tape-viewport">
@@ -112,7 +112,7 @@
   </section>
   {% endif %}
 
-  <section class="card">
+  <section class="card history-card">
     <h2>История запусков</h2>
     {% if history %}
     <div class="scroll">
