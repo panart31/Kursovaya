@@ -1,9 +1,13 @@
-.git
 .venv
+venv
 __pycache__
-.pytest_cache
 *.pyc
+.pytest_cache
+.git
+.vs
+.idea
+docs
+report
+tools
 *.db
 *.log
-report
-docs

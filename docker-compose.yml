@@ -1,0 +1,10 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    image: postmachine-web
+    container_name: postmachine-web
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
