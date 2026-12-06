@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Машина Поста</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>Машина Поста</h1>
+  <p class="muted">Интерпретатор с пошаговым выполнением, лентой и журналом</p>
+</header>
+
+<main>
+  {% if message %}<div class="flash">{{ message }}</div>{% endif %}
+
+  <section class="card">
+    <h2>Готовые примеры</h2>
+    <div class="examples">
+      {% for item in examples %}
+        <a href="/?example={{ item.key }}">{{ item.title }}</a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Программа и лента</h2>
+    <form method="post" action="/run">
+      <label>Название запуска
+        <input type="text" name="title" value="{{ title }}">
+      </label>
+      <label>Программа
+        <textarea name="program" rows="9" spellcheck="false">{{ program }}</textarea>
+      </label>
+      <div class="row">
+        <label class="grow">Начальная лента
+          <input type="text" name="tape" value="{{ tape }}">
+        </label>
+        <label>Лимит шагов
+          <input type="number" name="limit" min="1" max="100000" value="{{ limit }}">
+        </label>
+      </div>
+      <button type="submit">Выполнить</button>
+    </form>
+  </section>
+
+  {% if error %}
+  <section class="card error">
+    <h2>Ошибка в программе</h2>
+    <p>{{ error }}</p>
+  </section>
+  {% endif %}
+
+  {% if result %}
+  <section class="card">
+    <h2>Результат</h2>
+    <ul class="stats">
+      <li>Статус: <b>{{ result.status }}</b></li>
+      <li>Шагов: <b>{{ result.steps }}</b></li>
+      <li>Головка: <b>{{ result.head }}</b></li>
+      <li>Лента: <code>{{ result.tape }}</code></li>
+    </ul>
+    <p class="muted">{{ result.reason }}</p>
+
+    <form method="post" action="/save">
+      <input type="hidden" name="title" value="{{ title }}">
+      <input type="hidden" name="program" value="{{ program }}">
+      <input type="hidden" name="tape" value="{{ tape }}">
+      <input type="hidden" name="result" value="{{ result.reason }}">
+      <input type="hidden" name="steps" value="{{ result.steps }}">
+      <button type="submit">Сохранить в базу</button>
+    </form>
+
+    <h3>Журнал выполнения</h3>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr><th>Шаг</th><th>Команда</th><th>Действие</th><th>Головка</th><th>Лента</th></tr>
+        </thead>
+        <tbody>
+          {% for entry in result.trace %}
+          <tr>
+            <td>{{ entry.step }}</td>
+            <td>{{ entry.label }}</td>
+            <td>{{ entry.action }}</td>
+            <td>{{ entry.head }}</td>
+            <td><code>{{ entry.tape }}</code></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="card">
+    <h2>История запусков</h2>
+    {% if history %}
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr><th>№</th><th>Дата</th><th>Название</th><th>Результат</th><th>Шагов</th><th></th></tr>
+        </thead>
+        <tbody>
+          {% for run in history %}
+          <tr>
+            <td>{{ run.id }}</td>
+            <td>{{ run.created_at }}</td>
+            <td>{{ run.title }}</td>
+            <td>{{ run.result }}</td>
+            <td>{{ run.steps }}</td>
+            <td class="actions">
+              <a class="button" href="/?run_id={{ run.id }}">Загрузить</a>
+              <form method="post" action="/history/{{ run.id }}/delete">
+                <button class="link" type="submit">Удалить</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <form method="post" action="/history/clear">
+      <button class="link" type="submit">Очистить всю историю</button>
+    </form>
+    {% else %}
+    <p class="muted">Пока ничего не сохранено.</p>
+    {% endif %}
+  </section>
+</main>
+
+<footer class="muted">Курсовая работа по дисциплине «Теория алгоритмов»</footer>
+</body>
+</html>
