@@ -186,7 +186,7 @@
       cells[k].firstChild.textContent = frame.cells[k];
       cells[k].className = 'cell' + (k === frame.head ? ' head' : '');
     }
-    var shift = viewport.clientWidth / 2 - (frame.head * 44 + 22);
+    var shift = viewport.clientWidth / 2 - (frame.head * 48 + 22);
     track.style.transform = 'translateX(' + shift + 'px)';
     if (label) { label.textContent = 'кадр ' + (i + 1) + ' из ' + frames.length; }
   }
