@@ -633,6 +633,8 @@ class MainWindow(QMainWindow):
             return
         self.editor.setPlainText(text)
         self.current_title = Path(path).name
+        # старая трассировка относится к прошлой программе, её нужно убрать
+        self._clear_log()
         self._set_message(f"Открыт файл: {self.current_title}")
         self.logger.info("Открыт файл: %s", path)
 
