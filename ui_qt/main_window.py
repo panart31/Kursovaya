@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import re
 from pathlib import Path
 
 from PySide6.QtCore import QEasingCurve, QObject, QPropertyAnimation, Qt, QTimer, Signal
@@ -631,7 +632,12 @@ class MainWindow(QMainWindow):
             QMessageBox.warning(self, "Ошибка",
                                 "Не удалось прочитать файл: неизвестная кодировка")
             return
-        self.editor.setPlainText(text)
+        tape, limit, program = split_header(text)
+        self.editor.setPlainText(program)
+        if tape:
+            self.tape_edit.setText(tape)
+        if limit is not None:
+            self.limit_spin.setValue(limit)
         self.current_title = Path(path).name
         # старая трассировка относится к прошлой программе, её нужно убрать
         self._clear_log()
@@ -644,8 +650,13 @@ class MainWindow(QMainWindow):
                                               "program.txt", "Текст (*.txt)")
         if not path:
             return
+        # ленту и лимит пишу комментариями — парсер их пропускает
+        _, _, program = split_header(self.editor.toPlainText())
+        tape = self.tape_edit.text().strip()
+        text = (f"# лента: {tape}" + "\n" + f"# лимит: {self.limit_spin.value()}"
+                + "\n" + "\n" + program)
         try:
-            Path(path).write_text(self.editor.toPlainText(), encoding="utf-8")
+            Path(path).write_text(text, encoding="utf-8")
         except OSError as error:
             QMessageBox.warning(self, "Ошибка", f"Не удалось сохранить файл: {error}")
             return
@@ -661,6 +672,35 @@ class MainWindow(QMainWindow):
             if isinstance(handler, QtLogHandler):
                 self.logger.removeHandler(handler)
         super().closeEvent(event)
+
+
+TAPE_LINE = re.compile(r"^\s*#\s*лента\s*:\s*(.*)$", re.IGNORECASE)
+LIMIT_LINE = re.compile(r"^\s*#\s*лимит\s*:\s*(\d+)\s*$", re.IGNORECASE)
+
+
+def split_header(text):
+    """Отделяю от текста строки с начальной лентой и лимитом шагов.
+
+    Эти две строки записываются в файл как комментарии, поэтому парсер
+    программы их и так пропускает. Возвращаю ленту, лимит и чистый текст.
+    """
+    tape = None
+    limit = None
+    body = []
+    for line in text.splitlines():
+        found = TAPE_LINE.match(line)
+        if found:
+            tape = found.group(1).strip()
+            continue
+        found = LIMIT_LINE.match(line)
+        if found:
+            limit = int(found.group(1))
+            continue
+        body.append(line)
+    program = "\n".join(body).strip()
+    if program:
+        program += "\n"
+    return tape, limit, program
 
 
 def run_app() -> int:
