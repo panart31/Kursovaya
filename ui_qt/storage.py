@@ -35,20 +35,28 @@ class Storage:
                     tape TEXT NOT NULL,
                     result TEXT NOT NULL,
                     steps INTEGER NOT NULL,
-                    created_at TEXT NOT NULL
+                    created_at TEXT NOT NULL,
+                    step_limit INTEGER NOT NULL DEFAULT 1000
                 )
                 """
             )
+            # в старых базах колонки нет — добавляю её на ходу
+            columns = [row[1] for row in
+                       connection.execute("PRAGMA table_info(runs)").fetchall()]
+            if "step_limit" not in columns:
+                connection.execute(
+                    "ALTER TABLE runs ADD COLUMN step_limit INTEGER NOT NULL DEFAULT 1000"
+                )
 
     def save(self, title: str, program: str, tape: str, result: str,
-             steps: int) -> int:
+             steps: int, step_limit: int = 1000) -> int:
         """Сохраняет один запуск и возвращает его номер."""
         created_at = datetime.now().strftime("%d.%m.%Y %H:%M:%S")
         with self._connect() as connection:
             cursor = connection.execute(
-                "INSERT INTO runs (title, program, tape, result, steps, created_at) "
-                "VALUES (?, ?, ?, ?, ?, ?)",
-                (title, program, tape, result, steps, created_at),
+                "INSERT INTO runs (title, program, tape, result, steps, "
+                "created_at, step_limit) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                (title, program, tape, result, steps, created_at, step_limit),
             )
             return int(cursor.lastrowid)
 
@@ -65,8 +73,8 @@ class Storage:
         """Возвращает полную запись по номеру или None."""
         with self._connect() as connection:
             row = connection.execute(
-                "SELECT id, title, program, tape, result, steps, created_at "
-                "FROM runs WHERE id = ?",
+                "SELECT id, title, program, tape, result, steps, created_at, "
+                "step_limit FROM runs WHERE id = ?",
                 (run_id,),
             ).fetchone()
         return dict(row) if row is not None else None

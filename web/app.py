@@ -104,8 +104,9 @@ def create_app(storage: Storage | None = None) -> FastAPI:
         if run_id is not None:
             run = storage.get(run_id)
             if run is not None:
-                return render(request, run["program"], run["tape"], 1000,
-                              run["title"], message=f"Загружен запуск №{run['id']}")
+                return render(request, run["program"], run["tape"],
+                              run.get("step_limit", 1000), run["title"],
+                              message=f"Загружен запуск №{run['id']}")
         return render(request, message=message)
 
     @app.post("/run")
@@ -135,9 +136,9 @@ def create_app(storage: Storage | None = None) -> FastAPI:
     @app.post("/save")
     def save_run(title: str = Form(""), program: str = Form(""),
                  tape: str = Form(""), result: str = Form(""),
-                 steps: int = Form(0)):
+                 steps: int = Form(0), limit: int = Form(1000)):
         """Сохранить текущий запуск в базу SQLite."""
-        storage.save(title or "Без названия", program, tape, result, steps)
+        storage.save(title or "Без названия", program, tape, result, steps, limit)
         return RedirectResponse("/?message=Запуск сохранён в базу", status_code=303)
 
     @app.post("/history/{run_id}/delete")
