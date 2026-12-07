@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+from pathlib import Path
 
 from PySide6.QtCore import QEasingCurve, QObject, QPropertyAnimation, Qt, QTimer, Signal
 from PySide6.QtGui import QFont
@@ -614,12 +615,25 @@ class MainWindow(QMainWindow):
         if not path:
             return
         try:
-            text = open(path, encoding="utf-8").read()
+            data = Path(path).read_bytes()
         except OSError as error:
-            QMessageBox.warning(self, "Ошибка", str(error))
+            QMessageBox.warning(self, "Ошибка", f"Не удалось открыть файл: {error}")
+            return
+        # блокнот сохраняет по-разному, поэтому пробую обе частые кодировки
+        text = None
+        for encoding in ("utf-8-sig", "cp1251"):
+            try:
+                text = data.decode(encoding)
+                break
+            except UnicodeDecodeError:
+                continue
+        if text is None:
+            QMessageBox.warning(self, "Ошибка",
+                                "Не удалось прочитать файл: неизвестная кодировка")
             return
         self.editor.setPlainText(text)
-        self.current_title = path.split("/")[-1]
+        self.current_title = Path(path).name
+        self._set_message(f"Открыт файл: {self.current_title}")
         self.logger.info("Открыт файл: %s", path)
 
     def _save_file(self) -> None:
@@ -629,10 +643,12 @@ class MainWindow(QMainWindow):
         if not path:
             return
         try:
-            open(path, "w", encoding="utf-8").write(self.editor.toPlainText())
+            Path(path).write_text(self.editor.toPlainText(), encoding="utf-8")
         except OSError as error:
-            QMessageBox.warning(self, "Ошибка", str(error))
+            QMessageBox.warning(self, "Ошибка", f"Не удалось сохранить файл: {error}")
             return
+        self.current_title = Path(path).name
+        self._set_message(f"Программа сохранена: {self.current_title}")
         self.logger.info("Программа сохранена: %s", path)
 
     def closeEvent(self, event) -> None:
